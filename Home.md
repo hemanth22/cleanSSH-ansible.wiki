@@ -33,3 +33,19 @@ for ansible shell:
 ansible-playbook -i inventory.ini cleanSSH.playbook -l goldenhost
 ansible-playbook -vvvvv -i inventory.ini cleanSSH.playbook -l regionalhost
 ```
+
+## Final UVT check
+
+```
+for h in `cat /vagrant/apps/config/release.config | grep -i uat | awk '{ print $1 }'`; do echo "-----$h-----"; ssh -q $h  'ls -ltr /tmp/CHG123456789/uat*_precheck.txt';done
+
+for h in `cat /vagrant/apps/config/release.config | grep -i uat | awk '{ print $1 }'`; do echo "-----server: $h-----"; ssh -q $h  'cat /tmp/CHG123456789/uat*_precheck.txt';done
+
+for h in `cat /vagrant/apps/config/release.config | grep -i uat | awk '{ print $1 }'`; do echo "-----server: $h-----"; ssh -q $h  'cat /tmp/CHG123456789/uat*_precheck.txt';done >> test.txt
+```
+
+## Puring
+
+```
+for h in `cat /vagrant/apps/config/release.config | grep -i uat | awk '{ print $1 }'`; do echo "-----server: $h-----"; ssh -q $h  'rm -rvf /tmp/CHG123456789/uat*_precheck.txt';done
+```
